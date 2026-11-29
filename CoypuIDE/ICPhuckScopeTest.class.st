@@ -34,6 +34,40 @@ ICPhuckScopeTest >> setUp [
 ]
 
 { #category : 'tests' }
+ICPhuckScopeTest >> testAnalyserProcessEndsWhenTheScopeLeavesItsSpace [
+
+	| space |
+	space := BlSpace new.
+	space root addChild: scope.
+	scope startAnalysing.
+	[
+	scope removeFromParent.
+	"it checks every half second"
+	(Delay forMilliseconds: 800) wait.
+	self deny: scope isAnalysing.
+	self assert: scope analysisProcess isTerminated ] ensure: [ scope stopAnalysing ]
+]
+
+{ #category : 'tests' }
+ICPhuckScopeTest >> testAnalyserRunsInALowPriorityProcess [
+	"refresh only hands the samples over: the spectrum appears once the background process got to run"
+
+	| space |
+	space := BlSpace new.
+	space root addChild: scope.
+	scope startAnalysing.
+	[
+	self assert: scope isAnalysing.
+	self assert: scope analysisProcess priority equals: Processor systemBackgroundPriority.
+	self assert: scope analysisProcess priority < Processor activeProcess priority.
+	scope refresh.
+	self assert: (scope analyser decibelAt: 20) equals: Float negativeInfinity.
+	(Delay forMilliseconds: 100) wait.
+	self assert: (scope analyser decibelAt: 20) > -60 ] ensure: [ scope stopAnalysing ].
+	self deny: scope isAnalysing
+]
+
+{ #category : 'tests' }
 ICPhuckScopeTest >> testColorsComeFromTheTheme [
 
 	| theme |
@@ -80,6 +114,49 @@ ICPhuckScopeTest >> testSpanIsClamped [
 	self assert: scope span equals: 2.
 	scope span: 1000000.
 	self assert: scope span equals: scope samples size // 2
+]
+
+{ #category : 'tests' }
+ICPhuckScopeTest >> testSpectrumIsAnalysedOnNewAudioOnly [
+	"the sine is the same every time, so only the smoothing makes its bin grow, and only when new audio arrived"
+
+	| first |
+	scope refresh.
+	first := scope analyser decibelAt: 20.
+	scope refresh.
+	self assert: (scope analyser decibelAt: 20) equals: first.
+	position := 1.
+	scope refresh.
+	self assert: (scope analyser decibelAt: 20) > first
+]
+
+{ #category : 'tests' }
+ICPhuckScopeTest >> testSpectrumOfSilenceLiesOnTheBottom [
+
+	| vertices |
+	position := nil.
+	scope refresh.
+	vertices := scope spectrumVerticesFor: 300 @ 100.
+	self assert: (vertices allSatisfy: [ :p | p y = 100 ])
+]
+
+{ #category : 'tests' }
+ICPhuckScopeTest >> testSpectrumPeaksAtTheSineFrequency [
+	"period 100 of 2048 samples is bin 20.48; on a log axis from bin 1 to 1023 over 300 columns that is column 299 * (20.48 ln / 1023 ln), about 130"
+
+	| vertices peak |
+	scope refresh.
+	vertices := scope spectrumVerticesFor: 300 @ 100.
+	self assert: vertices size equals: 302.
+	self assert: vertices first equals: 0 @ 100.
+	self assert: vertices last equals: 300 @ 100.
+	self assert: (vertices second x) equals: 0.
+	self assert: (vertices allButFirst allButLast last x) equals: 300.
+	self assert: (vertices allSatisfy: [ :p | p y between: 0 and: 100 ]).
+	peak := vertices detectMin: [ :p | p y ].
+	self assert: (peak x between: 125 and: 135).
+	"the sine stands well above the bottom edge"
+	self assert: peak y < 50
 ]
 
 { #category : 'tests' }
