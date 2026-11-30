@@ -23,12 +23,15 @@ OSCConnectionTest >> testConnectBlEmenentToOSCServer [
 		addChild: button.
 
 	server := container connectToOSCServer.
+	[
 	server listenOnPort: 8000.
-
-	(OSCMessage for: { '/osc/ModIndex'. 11.0 asFloat})
+	(OSCMessage for: { '/osc/ModIndex'. 11.0 })
 		sendToAddressString: localAddress
 		port: 8000.
-   (Delay forSeconds: 1) wait.
+	(OSCMessage for: { '/osc/Pitch'. 1.0 })
+		sendToAddressString: localAddress
+		port: 8000.
+	(Delay forSeconds: 1) wait.
 	self assert: knob currentValue equals: 11.0.
-	self assert: button currentValue equals: 1.0
+	self assert: button currentValue equals: 1.0 ] ensure: [ server terminate ]
 ]

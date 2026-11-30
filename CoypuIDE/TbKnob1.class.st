@@ -116,7 +116,7 @@ TbKnob1 >> initializeGeometry [
 			curr := curr + 10.
 			dash := BlElement new
 				        background: Color veryVeryDarkGray;
-				        size: diameter + 50 asPoint;
+				        extent: diameter + 50 asPoint;
 				        geometry: (BlAnnulusSectorGeometry new
 						         startAngle: curr;
 						         endAngle: curr + 1.5;
@@ -133,7 +133,7 @@ TbKnob1 >> initializeGeometry [
 
 	k := BlElement new
 		     geometry: BlCircleGeometry new;
-		     size: self knobSize - 15 asPoint;
+		     extent: self knobSize - 15 asPoint;
 		     clipChildren: true;
 		     background: (self color1 alpha: 1);
 		     constraintsDo: [ :c |
@@ -144,7 +144,7 @@ TbKnob1 >> initializeGeometry [
 
 	kb := BlElement new
 		      geometry: BlCircleGeometry new;
-		      size: self knobSize - 5 asPoint;
+		      extent: self knobSize - 5 asPoint;
 		      clipChildren: false;
 		      background: (self color4 alpha: 1);
 		      constraintsDo: [ :c |
@@ -159,7 +159,7 @@ TbKnob1 >> initializeGeometry [
 
 
 	marker := BlElement new
-		          size: 34 @ 7;
+		          extent: 34 @ 7;
 		          transformDo: [ :t | t translateBy: -2 @ 0 ];
 		          geometry: (BlRoundedRectangleGeometry cornerRadius: 2);
 		          background: self color4;

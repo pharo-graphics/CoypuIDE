@@ -46,7 +46,7 @@ TbIcon_Selector0 >> initializeIcon [
 		      transformDo: [ :t | t translateBy: 19 @ 0 ].
 	e2 := BlElement new
 		      geometry: BlEllipseGeometry new;
-		      size: 15 @ 8;
+		      extent: 15 @ 8;
 		      background: Color veryVeryDarkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.
@@ -61,7 +61,7 @@ TbIcon_Selector0 >> initializeIcon [
 						       (37 @ 20).
 						       (42 @ 2).
 						       (45 @ 17) });
-		      size: 10 @ 30;
+		      extent: 10 @ 30;
 		      background: Color veryVeryDarkGray;
 		      outskirts: BlOutskirts centered;
 		      border: (BlBorder paint: Color veryVeryDarkGray width: 2);

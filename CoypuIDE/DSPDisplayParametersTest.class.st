@@ -6,9 +6,9 @@ Class {
 	#tag : 'tests'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'helper' }
 DSPDisplayParametersTest >> labelsOf: anElement [
-	^ anElement children flatCollect: [ :column | column children collect: [ :each | each text asString ] ]
+	^ anElement displayedNames
 ]
 
 { #category : 'tests' }

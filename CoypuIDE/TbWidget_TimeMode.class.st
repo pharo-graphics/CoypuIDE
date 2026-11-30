@@ -215,7 +215,7 @@ TbWidget_TimeMode >> initializeLines [
 		      transformDo: [ :t | t translateBy: 82 @ 0 ].
 	l3 := BlElement new
 		      geometry: BlRectangleGeometry new;
-		      size: 2 @ 20;
+		      extent: 2 @ 20;
 		      background: Color white;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.
@@ -223,7 +223,7 @@ TbWidget_TimeMode >> initializeLines [
 		      transformDo: [ :t | t translateBy: -82 @ 0 ].
 	l4 := BlElement new
 		      geometry: BlRectangleGeometry new;
-		      size: 2 @ 35;
+		      extent: 2 @ 35;
 		      background: Color veryVeryDarkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.

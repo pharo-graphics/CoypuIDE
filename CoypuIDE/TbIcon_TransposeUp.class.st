@@ -55,7 +55,7 @@ TbIcon_TransposeUp >> initializeIcon [
 				      t rotateBy: -35 ].
 	e3 := BlElement new
 		      geometry: BlEllipseGeometry new;
-		      size: 15 @ 15;
+		      extent: 15 @ 15;
 		      background: (Color veryVeryDarkGray alpha: 0.0);
 		      border: (BlBorder paint: Color veryVeryDarkGray width: 2);
 		      constraintsDo: [ :c |
@@ -68,7 +68,7 @@ TbIcon_TransposeUp >> initializeIcon [
 						       (40 @ 17).
 						       (45 @ -2).
 						       (50 @ 10) });
-		      size: 10 @ 30;
+		      extent: 10 @ 30;
 		      background: Color veryVeryDarkGray;
 		      outskirts: BlOutskirts centered;
 		      border: (BlBorder paint: Color veryVeryDarkGray width: 2).

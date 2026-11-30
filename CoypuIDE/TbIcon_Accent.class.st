@@ -62,7 +62,7 @@ TbIcon_Accent >> initializeIcon [
 						       (45 @ 7).
 						       (40 @ 15).
 						       (33 @ 10) });
-		      size: 10 @ 30;
+		      extent: 10 @ 30;
 		      background: (Color veryVeryDarkGray alpha: 0.0);
 		      outskirts: BlOutskirts centered;
 		      border: (BlBorder paint: Color veryVeryDarkGray width: 2);
@@ -76,7 +76,7 @@ TbIcon_Accent >> initializeIcon [
 						       (42 @ 15).
 						       (38 @ 23).
 						       (30 @ 18) });
-		      size: 10 @ 30;
+		      extent: 10 @ 30;
 		      background: (Color veryVeryDarkGray alpha: 0.0);
 		      outskirts: BlOutskirts centered;
 		      border: (BlBorder paint: Color veryVeryDarkGray width: 2).

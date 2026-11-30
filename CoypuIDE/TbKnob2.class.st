@@ -154,7 +154,7 @@ TbKnob2 >> initializeGeometry [
 
 
 	marker := BlElement new
-		          size: 24 @ 7;
+		          extent: 24 @ 7;
 		          geometry: (BlRoundedRectangleGeometry cornerRadius: 2);
 		          background: self color4;
 		          transformDo: [ :t |
@@ -166,7 +166,7 @@ TbKnob2 >> initializeGeometry [
 
 	marker zIndex: 100.
 	k1 := BlElement new
-		      size: 24 @ 100;
+		      extent: 24 @ 100;
 		      transformDo: [ :t | t translateBy: -2 @ 0 ];
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 2);
 		      background: self color5;
@@ -178,7 +178,7 @@ TbKnob2 >> initializeGeometry [
 				      c frame vertical alignTop ].
 
 	kf := BlElement new
-		      size: 46 @ 72;
+		      extent: 46 @ 72;
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
 		      background: self color6;
 		      transformDo: [ :t |
@@ -189,7 +189,7 @@ TbKnob2 >> initializeGeometry [
 				      c frame vertical alignCenter ].
 
 	kb := BlElement new
-		      size: 24 @ 40;
+		      extent: 24 @ 40;
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 3);
 		      background: (self color4 alpha: 1);
 		      transformDo: [ :t |

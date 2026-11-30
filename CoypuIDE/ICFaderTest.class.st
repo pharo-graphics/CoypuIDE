@@ -111,7 +111,7 @@ ICFaderTest >> testDefaultSizesComeFromDefaults [
 	self assert: fader barLength equals: fader defaultBarLength.
 	self assert: fader barThickness equals: fader defaultBarThickness.
 	self assert: fader marginLength equals: fader defaultMarginLength.
-	self assert: fader marginThickness equals: fader defaultMarginThickn
+	self assert: fader marginThickness equals: fader defaultMarginThickness
 ]
 
 { #category : 'tests' }

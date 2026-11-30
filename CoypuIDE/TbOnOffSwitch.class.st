@@ -35,7 +35,7 @@ TbOnOffSwitch >> initializeSwitch [
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 2);
 		      background: self lineColor;
 		      layout: BlFrameLayout new;
-		      size: 3 @ 15;
+		      extent: 3 @ 15;
 		      margin: (BlInsets all: 2);
 		      constraintsDo: [ :c |
 				      c frame horizontal alignLeft.
@@ -44,7 +44,7 @@ TbOnOffSwitch >> initializeSwitch [
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 2);
 		      background: self lineColor;
 		      layout: BlFrameLayout new;
-		      size: 3 @ 15;
+		      extent: 3 @ 15;
 		      margin: (BlInsets all: 2);
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.

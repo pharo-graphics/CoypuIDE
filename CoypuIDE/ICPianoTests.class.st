@@ -7,58 +7,71 @@ Class {
 }
 
 { #category : 'tests' }
-ICPianoTests >> testNoteChangesOnClick [
+ICPianoTests >> testBlackKeysPlayAccidentals [
 
-	| p |
-	p := ICPianoKeyboardElement new
-		     nOctaves: 2;
-		     startNote: 'E'.
-	self assert: p whitenotes first background paint color equals: p whiteKeyColor.
-	p whitenotes do: [ :n |
-		BlSpace simulateMouseDownOn: n.
-		self assert: n background paint color equals: Color lightGray ]
+	| keyboard blacks |
+	keyboard := ICPianoKeyboardElement new.
+	blacks := keyboard children select: [ :each | each isKindOf: ICPianoBlackNoteElement ].
+	self assert: blacks size equals: 30.
+	self assert: (blacks allSatisfy: [ :each | keyboard isBlackKey: each noteNumber ])
 ]
 
 { #category : 'tests' }
-ICPianoTests >> testNotesInitializedCorrectly [
+ICPianoTests >> testComputerKeysLightTheKeyOfTheirNote [
+	"initializeComputerKeyboardVisualEvents toggles sortedNotes at: midiNote - (lowestNote - 1)"
 
-	| p |
-	p := ICPianoKeyboardElement new startNote: 'C'.
-	self assert: p whitenotes size + p blacknotes size  equals: 24
+	| keyboard sortedNotes |
+	keyboard := ICPianoKeyboardElement new.
+	sortedNotes := keyboard sortedNotes.
+	ICPianoKeyboardElement computerKeysToMIDINN valuesDo: [ :midiNote |
+		self
+			assert: (sortedNotes at: midiNote - (keyboard lowestNote - 1)) noteNumber
+			equals: midiNote ]
 ]
 
 { #category : 'tests' }
-ICPianoTests >> testStartingNoteUpdatePiano [
+ICPianoTests >> testKeyboardCoversMidiNotesFromLowestToHighest [
 
-	| p |
-	p := ICPianoKeyboardElement new startNote: 'F'.
-	"start note is F so there's the position of each black note for the start note F"
+	| keyboard |
+	keyboard := ICPianoKeyboardElement new.
 	self
-		assert: p initializeNotes
-		equals: #( 24 39 39 68 36 70 39 39 68 36 )
+		assert: (keyboard sortedNotes collect: [ :each | each noteNumber ]) asArray
+		equals: (keyboard lowestNote to: keyboard highestNote) asArray
 ]
 
 { #category : 'tests' }
-ICPianoTests >> testTwoPianoCanHaveDifferentOctaves [
+ICPianoTests >> testMouseDownPressesKeyAndCallsBack [
 
-	| p1 p2 |
-	p1 := ICPianoKeyboardElement new
-		     nOctaves: 3;
-		     startNote: 'E'.
-	self assert: p1 nOctaves equals: 3.
-	p2 := ICPianoKeyboardElement new.
-	self assert: p2 nOctaves equals: 2.
-	self assert: p1 nOctaves ~= p2 nOctaves.
+	| downs ups savedDown savedUp keyboard key |
+	downs := OrderedCollection new.
+	ups := OrderedCollection new.
+	savedDown := ICPianoNoteElement callbackDown.
+	savedUp := ICPianoNoteElement callbackUp.
+	[
+	ICPianoNoteElement
+		callbackDown: [ :note | downs add: note ];
+		callbackUp: [ :note | ups add: note ].
+	keyboard := ICPianoKeyboardElement new.
+	key := keyboard sortedNotes first.
+	BlSpace simulate: keyboard during: [
+		key eventSimulator mouseDown.
+		self assert: key isPressed.
+		self assert: downs asArray equals: { key noteNumber }.
+		key eventSimulator mouseUp ].
+	self deny: key isPressed.
+	self assert: ups asArray equals: { key noteNumber }.
+	self assert: key background paint color equals: key bgColor ] ensure: [
+		ICPianoNoteElement
+			callbackDown: savedDown;
+			callbackUp: savedUp ]
 ]
 
 { #category : 'tests' }
-ICPianoTests >> testTwoPianoCanHaveDifferentStartNote [
+ICPianoTests >> testWhiteKeysPlayNaturalNotes [
 
-	| p1 p2 |
-	p1 := ICPianoKeyboardElement new
-		      nOctaves: 3;
-		      startNote: 'E'.
-	self assert: p1 startNote equals: 'E'.
-	p2 := ICPianoKeyboardElement new.
-	self assert: p2 startNote equals: 'C'.
+	| keyboard whites |
+	keyboard := ICPianoKeyboardElement new.
+	whites := keyboard children select: [ :each | each isKindOf: ICPianoWhiteNoteElement ].
+	self assert: whites size equals: 43.
+	self assert: (whites noneSatisfy: [ :each | keyboard isBlackKey: each noteNumber ])
 ]

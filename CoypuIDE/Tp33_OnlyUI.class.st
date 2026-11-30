@@ -491,7 +491,7 @@ Tp33_OnlyUI >> initializeGridlines [
 		      transformDo: [ :t | t translateBy: -255 @ 180 ].
 	l3 := BlElement new
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 1);
-		      size: 2 @ 230;
+		      extent: 2 @ 230;
 		      background: Color darkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.
@@ -499,7 +499,7 @@ Tp33_OnlyUI >> initializeGridlines [
 		      transformDo: [ :t | t translateBy: -170 @ 180 ].
 	l4 := BlElement new
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 1);
-		      size: 2 @ 230;
+		      extent: 2 @ 230;
 		      background: Color darkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.
@@ -735,7 +735,7 @@ Tp33_OnlyUI >> initializeLabels [
 
 	l3 := BlElement new
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 2);
-		      size: 1520 @ 4;
+		      extent: 1520 @ 4;
 		      background: (self color4 alpha: 0.5);
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.
@@ -919,7 +919,7 @@ Tp33_OnlyUI >> initializeSymbols [
 		      transformDo: [ :t | t translateBy: -515 @ -65 ].
 	r3 := BlElement new
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 8);
-		      size: 165 @ 35;
+		      extent: 165 @ 35;
 		      background: Color veryVeryDarkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignRight.
@@ -927,7 +927,7 @@ Tp33_OnlyUI >> initializeSymbols [
 		      transformDo: [ :t | t translateBy: -186 @ -65 ].
 	b1 := BlElement new
 		      geometry: (BlRoundedRectangleGeometry cornerRadius: 0);
-		      size: 64 @ 40;
+		      extent: 64 @ 40;
 		      background: Color veryVeryDarkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignCenter.
@@ -1050,7 +1050,7 @@ Tp33_OnlyUI >> initializeTexts [
 		      transformDo: [ :t | t translateBy: 368 @ -32 ].
 	b2 := BlElement new
 		      geometry: BlRectangleGeometry new;
-		      size: 40 @ 24;
+		      extent: 40 @ 24;
 		      background: Color veryVeryDarkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignLeft.
@@ -1058,7 +1058,7 @@ Tp33_OnlyUI >> initializeTexts [
 		      transformDo: [ :t | t translateBy: 453 @ -32 ].
 	b3 := BlElement new
 		      geometry: BlRectangleGeometry new;
-		      size: 40 @ 24;
+		      extent: 40 @ 24;
 		      background: Color veryVeryDarkGray;
 		      constraintsDo: [ :c |
 				      c frame horizontal alignLeft.

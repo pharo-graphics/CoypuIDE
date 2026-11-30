@@ -2,18 +2,17 @@ Extension { #name : 'BlElement' }
 
 { #category : '*CoypuIDE' }
 BlElement >> connectToOSCServer [
+	"Answer an OSCServer (not yet listening) that sets the value of the child whose inputText is the last part of the OSC address"
 
-	| callback server |
-	callback := [ :msg |
-	            msg first ifNotNil: [
-		            msg last ifNotNil: [
-			            (self children
-				             detect: [ :el | el inputText = (msg first findBetweenSubstrings: '/') last ]
-				             ifNone: [ nil ]) ifNotNil: [ :foundElement |
-				            foundElement setValue: msg last ] ] ] ].
-
-	server := OSCServer new messageCalback: callback.
-	^ server
+	| callback |
+	callback := [ :address :value |
+	            (address notNil and: [ value notNil ]) ifTrue: [
+		            | name |
+		            name := (address findBetweenSubstrings: '/') last.
+		            (self children
+			             detect: [ :el | (el respondsTo: #inputText) and: [ el inputText = name ] ]
+			             ifNone: [ nil ]) ifNotNil: [ :foundElement | foundElement setValue: value ] ] ].
+	^ OSCServer new messageCalback: callback
 ]
 
 { #category : '*CoypuIDE' }
