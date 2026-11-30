@@ -24,6 +24,8 @@ TurboPhuck >> displayMasterUI [
 		         title: 'Master';
 		         extent: (self extentOfRows: rows);
 		         yourself.
+	"rows have different widths: paint the space like the knobs, so no white shows beside the shorter ones"
+	space root background: rows first first backColor.
 	space root addChild: element.
 	space show.
 	^ space
