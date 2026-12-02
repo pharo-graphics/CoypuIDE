@@ -342,8 +342,11 @@ ICKnob >> callBack: aBlock [
 
 { #category : 'accessing' }
 ICKnob >> centerPosition [
+	"my centre in space coordinates, where mouse events are, computed now: a value cached at first layout goes stale once a grid reflows (DSP>>buildUI drops columns) or a scroller moves me"
 
-	^ centerPosition 
+	^ self isAttachedToSceneGraph
+		  ifTrue: [ self localPointToGlobal: self extent / 2 ]
+		  ifFalse: [ centerPosition ]
 ]
 
 { #category : 'accessing' }
@@ -360,7 +363,7 @@ ICKnob >> clickAt: aPoint [
 
 
 
-	vector := aPoint - centerPosition.
+	vector := aPoint - self centerPosition.
 	newAngle := (0 @ -1 angleWith: vector) radiansToDegrees.
 	"map angle to a value within the min and max range"
 	knobValue := newAngle / rotationRange
@@ -448,7 +451,7 @@ ICKnob >> dragAt: aPoint [
 	"Like clickAt:, but a drag stops at the ends: when the short way from the knob to the pointer crosses the gap at the bottom, the knob stays at the end on its side instead of flipping between min and max"
 
 	| pointerAngle |
-	pointerAngle := (0 @ -1 angleWith: aPoint - centerPosition) radiansToDegrees.
+	pointerAngle := (0 @ -1 angleWith: aPoint - self centerPosition) radiansToDegrees.
 	pointerAngle >= 180 ifTrue: [ pointerAngle := pointerAngle - 360 ].
 	(pointerAngle - self angle) abs > 180
 		ifTrue: [

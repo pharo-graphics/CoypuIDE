@@ -153,6 +153,32 @@ ICKnobTest >> testDiameterUpdatesOwnExtent [
 
 ]
 
+{ #category : 'tests' }
+ICKnobTest >> testDragFollowsTheKnobAfterItMoved [
+	"the centre used to turn the knob is where the knob is now, not where it was first laid out
+	(DSP>>buildUI reflows its grid to fewer columns after the knobs were placed)"
+
+	| space holder |
+	space := BlSpace new.
+	holder := BlElement new
+		          layout: BlFrameLayout new;
+		          constraintsDo: [ :c |
+			          c horizontal fitContent.
+			          c vertical fitContent ];
+		          yourself.
+	holder addChild: knob.
+	space root addChild: holder.
+	space show.
+	[
+	space settle.
+	holder padding: (BlInsets top: 170 left: 330 bottom: 0 right: 0).
+	space settle.
+	self assert: knob centerPosition equals: (knob localPointToGlobal: knob extent / 2).
+	knob setValue: knob minValue + knob maxValue / 2.
+	knob eventSimulator dragBy: 60 @ -60.
+	self assert: knob angle closeTo: 45 precision: 3 ] ensure: [ space close ]
+]
+
 { #category : 'running' }
 ICKnobTest >> testEverySubclassBuildsResizesAndCentersItsMarker [ [
 	"Subclasses may leave parts out (ICSimpleKnob has no disk and no outer ring)."
