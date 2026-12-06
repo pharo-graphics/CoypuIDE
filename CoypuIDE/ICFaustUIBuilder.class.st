@@ -206,6 +206,8 @@ ICFaustUIBuilder >> frame: anElement titled: aString tooltip: aTooltipString [
 ICFaustUIBuilder >> gridOf: aCollectionOfWidgets [
 
 	| grid |
+	"the widgets paint their own square (veryVeryDarkGray): clear it, the panel shows through"
+	aCollectionOfWidgets do: [ :each | each background: Color transparent ].
 	grid := BlElement new
 		        layout: (BlGridLayout new
 				         columnCount: ((aCollectionOfWidgets size min: self maxColumns) max: 1);
@@ -213,7 +215,7 @@ ICFaustUIBuilder >> gridOf: aCollectionOfWidgets [
 		        constraintsDo: [ :c |
 				        c horizontal fitContent.
 				        c vertical fitContent ];
-		        background: Color veryVeryDarkGray;
+		        background: Color transparent;
 		        addChildren: aCollectionOfWidgets;
 		        yourself.
 	grids add: grid.

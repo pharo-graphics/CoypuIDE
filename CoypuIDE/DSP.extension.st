@@ -8,14 +8,15 @@ DSP >> buildUI [
 	The panel shrinks to its widgets; past maxKnobsHeight it stops growing and scrolls
 	vertically. The piano keyboard (MIDI DSPs) sits below and plays freq and gate."
 
-	| midi builder content cols scrollable vscroll knobsArea contentExtent needsScroll container |
+	| midi builder content cols scrollable vscroll knobsArea contentExtent needsScroll container keyboard knobsExtent |
 	ICValueDisplay isUpdating: true.
 	midi := self requirePianoKeyboard.
 	builder := (ICFaustUIBuilder forDsp: self)
 		           skipsPianoKeys: midi;
 		           yourself.
 	content := builder build.
-	content background: Color veryVeryDarkGray.
+	"transparent: the knobs sit on the glossy cabinet of knobsArea"
+	content background: Color transparent.
 
 	"natural size: drop columns until it fits maxKnobsWidth"
 	content forceLayout.
@@ -35,14 +36,30 @@ DSP >> buildUI [
 			c horizontal matchParent.
 			c vertical matchParent ].
 
+	"a MIDI DSP: the knobs panel is at least as wide as the keyboard below it"
+	keyboard := midi ifTrue: [ ICPianoKeyboardElement newForDsp: self ].
+	knobsExtent := contentExtent x + (needsScroll
+		                ifTrue: [ 10 ]
+		                ifFalse: [ 0 ]) @ (contentExtent y min: self class maxKnobsHeight).
+	keyboard ifNotNil: [ knobsExtent := (knobsExtent x max: keyboard preferredExtent x) @ knobsExtent y ].
+
+	"the same glossy cabinet as the keyboard: the gradient, and the light on the top edge"
 	knobsArea := BlElement new
 		             layout: BlFrameLayout new;
 		             constraintsDo: [ :c |
-				             c horizontal exact: contentExtent x + (needsScroll
-								              ifTrue: [ 10 ]
-								              ifFalse: [ 0 ]).
-				             c vertical exact: (contentExtent y min: self class maxKnobsHeight) ];
+				             c horizontal exact: knobsExtent x.
+				             c vertical exact: knobsExtent y ];
+		             background: (ICPianoKeyboardElement caseBackgroundForHeight: knobsExtent y);
+		             geometry: (BlRoundedRectangleGeometry cornerRadius: 8);
 		             addChild: scrollable;
+		             addChild: (BlElement new
+				              background: ICPianoKeyboardElement caseHighlight;
+				              preventMeAndChildrenMouseEvents;
+				              constraintsDo: [ :c |
+						              c horizontal matchParent.
+						              c vertical exact: 1.
+						              c frame vertical alignTop ];
+				              yourself);
 		             yourself.
 
 	needsScroll ifTrue: [
@@ -64,7 +81,7 @@ DSP >> buildUI [
 		             addChild: knobsArea;
 		             yourself.
 
-	midi ifTrue: [ container addChild: (ICPianoKeyboardElement newForDsp: self) ].
+	keyboard ifNotNil: [ container addChild: keyboard ].
 
 	displayedUI := container.
 	^ displayedUI

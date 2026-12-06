@@ -48,6 +48,34 @@ Class {
 	#tag : 'PianoKeyboard'
 }
 
+{ #category : 'case' }
+ICPianoKeyboardElement class >> caseBackgroundForHeight: aHeight [
+	"my glossy cabinet as a Bloc paint, for the panels around me (the knobs of a DSP UI)"
+
+	^ BlLinearGradientPaint new
+		  stops: (self caseStopsForHeight: aHeight);
+		  start: 0 @ 0;
+		  end: 0 @ aHeight;
+		  yourself
+]
+
+{ #category : 'case' }
+ICPianoKeyboardElement class >> caseHighlight [
+	"the light catching the top edge of the cabinet"
+
+	^ Color white alpha: 0.12
+]
+
+{ #category : 'case' }
+ICPianoKeyboardElement class >> caseStopsForHeight: aHeight [
+	"the gloss of the cabinet: a lit band 10 pixels deep at the top, fading to near black at the bottom"
+
+	^ {
+		  (0 -> (Color fromHexString: '3a3a40')).
+		  ((10 / (aHeight max: 20)) -> (Color fromHexString: '27272c')).
+		  (1 -> (Color fromHexString: '111113')) }
+]
+
 { #category : 'computer keyboard' }
 ICPianoKeyboardElement class >> computerKeyLabels [
 	"the letters printed on the keys, in the order of computerKeys"
@@ -563,14 +591,11 @@ ICPianoKeyboardElement >> paintCaseOn: aeCanvas [
 		fill: bounds
 		top: 8
 		bottom: 8
-		linear: {
-				(0 -> (self color: '3a3a40')).
-				(0.06 -> (self color: '27272c')).
-				(1 -> (self color: '111113')) }
+		linear: (self class caseStopsForHeight: bounds height)
 		from: bounds topLeft
 		to: bounds bottomLeft
 		on: aeCanvas.
-	self fill: (bounds left + 8 @ 0 extent: bounds width - 16 @ 1) top: 0 bottom: 0 color: (Color white alpha: 0.12) on: aeCanvas.
+	self fill: (bounds left + 8 @ 0 extent: bounds width - 16 @ 1) top: 0 bottom: 0 color: self class caseHighlight on: aeCanvas.
 	first := keyRects at: self lowestNote.
 	last := keyRects at: self highestNote.
 	bed := first left - 3 @ (first top - 6) corner: last right + 3 @ (first bottom + 3).
