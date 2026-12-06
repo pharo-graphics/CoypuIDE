@@ -46,6 +46,16 @@ ICPianoNoteElement class >> callbackUp: aCallback [
 	CallbackUp := aCallback
 ]
 
+{ #category : 'system startup' }
+ICPianoNoteElement class >> forgetInvalidDSPCallbacks [
+	"The key callbacks are global and capture the DSP of the last keyboard opened: after an image
+	 restart that DSP is invalid, so go back to the default callbacks"
+
+	<phaustoStartUp>
+	(DSP blockUsesInvalidDSP: CallbackDown) ifTrue: [ CallbackDown := nil ].
+	(DSP blockUsesInvalidDSP: CallbackUp) ifTrue: [ CallbackUp := nil ]
+]
+
 { #category : 'accessing' }
 ICPianoNoteElement >> bgColor [
 

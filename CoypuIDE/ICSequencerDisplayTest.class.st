@@ -13,6 +13,14 @@ Class {
 	#tag : 'stepSequencer'
 }
 
+{ #category : 'private' }
+ICSequencerDisplayTest >> mouseDown: aButton [
+
+	^ BlMouseDownEvent new
+		  button: aButton;
+		  yourself
+]
+
 { #category : 'running' }
 ICSequencerDisplayTest >> setUp [
 
@@ -46,7 +54,7 @@ ICSequencerDisplayTest >> testClickOnStepTogglesTrig [
 
 	| step |
 	step := display children last children first children first children second.
-	BlEvent fireEvent: BlClickEvent new target: step.
+	BlEvent fireEvent: (self mouseDown: BlMouseButton primary) target: step.
 	self assert: (sequencer gates at: 2) equals: 1
 ]
 
@@ -95,7 +103,7 @@ ICSequencerDisplayTest >> testModeButtonSwitchesMode [
 
 	| indexButton |
 	indexButton := display children first children last children last.
-	BlEvent fireEvent: BlClickEvent new target: indexButton.
+	BlEvent fireEvent: (self mouseDown: BlMouseButton primary) target: indexButton.
 	self assert: display mode equals: #indexes.
 	self assert: display steps first background paint color equals: display indexColor
 ]
@@ -181,6 +189,16 @@ ICSequencerDisplayTest >> testPlayheadSurvivesARedraw [
 ]
 
 { #category : 'tests' }
+ICSequencerDisplayTest >> testPressTogglesWithoutMouseUp [
+	"no mouse up, no click: Bloc drops clicks whose down and up hit different elements"
+
+	BlEvent fireEvent: (self mouseDown: BlMouseButton primary) target: display steps second.
+	self assert: (sequencer gates at: 2) equals: 1.
+	BlEvent fireEvent: (self mouseDown: BlMouseButton primary) target: display steps second.
+	self assert: (sequencer gates at: 2) equals: 0
+]
+
+{ #category : 'tests' }
 ICSequencerDisplayTest >> testRedrawsWhenGatesChangeInPlace [
 
 	sequencer gates at: 2 put: 1.
@@ -211,6 +229,13 @@ ICSequencerDisplayTest >> testRedrawsWhenNotesChange [
 ICSequencerDisplayTest >> testRestsHaveNoNote [
 
 	display newSteps with: sequencer gates asArray do: [ :step :gate | gate = 0 ifTrue: [ self assert: step children isEmpty ] ]
+]
+
+{ #category : 'tests' }
+ICSequencerDisplayTest >> testSecondaryPressDoesNotToggle [
+
+	BlEvent fireEvent: (self mouseDown: BlMouseButton secondary) target: display steps second.
+	self assert: (sequencer gates at: 2) equals: 0
 ]
 
 { #category : 'tests' }

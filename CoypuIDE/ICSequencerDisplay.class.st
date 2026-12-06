@@ -289,7 +289,7 @@ ICSequencerDisplay >> newHeader [
 
 { #category : 'building' }
 ICSequencerDisplay >> newModeButton: aLabel for: aMode [
-	"a flat cell, filled when aMode is my mode; a click switches to it"
+	"a flat cell, filled when aMode is my mode; a press switches to it"
 
 	| isOn |
 	isOn := mode = aMode.
@@ -311,7 +311,10 @@ ICSequencerDisplay >> newModeButton: aLabel for: aMode [
 				   left: 5
 				   bottom: 2
 				   right: 5);
-		  addEventHandlerOn: BlClickEvent do: [ :evt | self mode: aMode ];
+		  addEventHandlerOn: BlMouseDownEvent do: [ :evt |
+				  evt primaryButtonPressed ifTrue: [
+						  evt consumed: true.
+						  self mode: aMode ] ];
 		  yourself
 ]
 
@@ -372,7 +375,8 @@ ICSequencerDisplay >> newStepFilledWith: aColor border: aBorderColor [
 
 { #category : 'building' }
 ICSequencerDisplay >> newSteps [
-	"the notes (or indexes) advance only on trigs, as when the sequencer plays. A click switches a step between rest and trig; typing over a step sets its note (or index)"
+	"the notes (or indexes) advance only on trigs, as when the sequencer plays. Pressing a step switches it between rest and trig; typing over a step sets its note (or index).
+	Steps react on mouse down, not on BlClickEvent: Bloc drops a click when down and up do not hit the same element (a lane rebuilt in between, a press before the new steps are laid out) and turns a quick second click into a double click"
 
 	| trigCount |
 	trigCount := 0.
@@ -384,7 +388,7 @@ ICSequencerDisplay >> newSteps [
 						                   self newTriggeredStepWith: (self valueForTrig: trigCount) ]
 				                   ifFalse: [ self newEmptyStep ].
 			           step
-				           addEventHandlerOn: BlClickEvent do: [ :evt | self toggleStepAt: index ];
+				           addEventHandlerOn: BlMouseDownEvent do: [ :evt | self pressStepAt: index with: evt ];
 				           addEventHandlerOn: BlMouseEnterEvent do: [ :evt | self hoverStepAt: index ];
 				           addEventHandlerOn: BlMouseLeaveEvent do: [ :evt | self leaveStepAt: index ];
 				           yourself ]
@@ -478,6 +482,15 @@ ICSequencerDisplay >> pressKey: aKey [
 	aKey = KeyboardKey backspace ifTrue: [
 			typedNote := typedNote allButLast.
 			self showTypedNote ]
+]
+
+{ #category : 'actions' }
+ICSequencerDisplay >> pressStepAt: anIndex with: aMouseDownEvent [
+	"only the primary button toggles, so a right click never changes the pattern"
+
+	aMouseDownEvent primaryButtonPressed ifFalse: [ ^ self ].
+	aMouseDownEvent consumed: true.
+	self toggleStepAt: anIndex
 ]
 
 { #category : 'building' }
