@@ -4,9 +4,8 @@ Class {
 	#instVars : [
 		'dsp'
 	],
-	#category : 'CoypuIDE-FaustUI',
-	#package : 'CoypuIDE',
-	#tag : 'FaustUI'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'fixtures' }

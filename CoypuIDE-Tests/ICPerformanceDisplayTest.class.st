@@ -8,9 +8,8 @@ Class {
 		'performance',
 		'display'
 	],
-	#category : 'CoypuIDE-stepSequencer',
-	#package : 'CoypuIDE',
-	#tag : 'stepSequencer'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'running' }

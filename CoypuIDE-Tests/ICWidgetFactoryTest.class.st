@@ -1,9 +1,8 @@
 Class {
 	#name : 'ICWidgetFactoryTest',
 	#superclass : 'TestCase',
-	#category : 'CoypuIDE-tests',
-	#package : 'CoypuIDE',
-	#tag : 'tests'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'as yet unclassified' }

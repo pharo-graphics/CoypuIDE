@@ -5,9 +5,8 @@ Class {
 		'performed',
 		'mixer'
 	],
-	#category : 'CoypuIDE-Panel',
-	#package : 'CoypuIDE',
-	#tag : 'Panel'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'helpers' }

@@ -4,9 +4,8 @@ Class {
 	#instVars : [
 		'fader'
 	],
-	#category : 'CoypuIDE-tests',
-	#package : 'CoypuIDE',
-	#tag : 'tests'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'helper' }

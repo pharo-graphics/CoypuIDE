@@ -1,9 +1,8 @@
 Class {
 	#name : 'Tp33AcidTest',
 	#superclass : 'TestCase',
-	#category : 'CoypuIDE-tests',
-	#package : 'CoypuIDE',
-	#tag : 'tests'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'tests' }

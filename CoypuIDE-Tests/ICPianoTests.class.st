@@ -6,9 +6,8 @@ Class {
 		'downs',
 		'ups'
 	],
-	#category : 'CoypuIDE-PianoKeyboard',
-	#package : 'CoypuIDE',
-	#tag : 'PianoKeyboard'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'running' }

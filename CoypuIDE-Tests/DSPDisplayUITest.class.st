@@ -5,9 +5,8 @@ Class {
 		'dsps',
 		'spaces'
 	],
-	#category : 'CoypuIDE-tests',
-	#package : 'CoypuIDE',
-	#tag : 'tests'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'tests' }

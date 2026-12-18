@@ -9,9 +9,8 @@ Class {
 		'position',
 		'reads'
 	],
-	#category : 'CoypuIDE-tests',
-	#package : 'CoypuIDE',
-	#tag : 'tests'
+	#category : 'CoypuIDE-Tests',
+	#package : 'CoypuIDE-Tests'
 }
 
 { #category : 'source' }
